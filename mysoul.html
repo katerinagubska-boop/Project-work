@@ -1,30 +1,37 @@
-<html>
+<!DOCTYPE html>
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Моя душа</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       padding: 20px;
-      background-color: #FFFDF0; 
+      background-color: #FFFDF0;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       color: #4A4435;
       display: flex;
       justify-content: center;
+      min-height: 100vh;
     }
 
     .container {
       width: 100%;
-      max-width: 700px;
-      background-color: #FFF8D6; 
+      max-width: 720px;
+      background-color: #FFF8D6;
       border: 2px solid #E6D89B;
       border-radius: 16px;
       padding: 25px;
       box-shadow: 0 4px 15px rgba(200, 180, 100, 0.2);
+      height: fit-content;
     }
-.header {
+
+    .header {
       text-align: center;
       background-color: #FFF0B3;
       border: 2px solid #E0CE82;
@@ -38,7 +45,7 @@
 
     .row {
       display: flex;
-      align-items: flex-start;
+      align-items: stretch; /* Вирівнює висоту фото та текстового блоку */
       gap: 20px;
       padding: 20px 0;
       border-bottom: 2px solid #E6D89B;
@@ -46,31 +53,43 @@
 
     .row:last-child {
       border-bottom: none;
-      padding-bottom: 30px;
+      padding-bottom: 10px;
     }
 
     .photo-box {
-      width: 140px;
-      height: auto;
+      width: 160px;
+      min-height: 160px;
       flex-shrink: 0;
       background-color: #FFFBE6;
-      border: 2px dashed #D4C072;
+      border: 2px solid #D4C072;
       border-radius: 12px;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 600;
+      text-align: center;
+      font-size: 14px;
       color: #8C7F4D;
-      overflow: hidden;
     }
+
     .photo-box img {
       width: 100%;
-      height: auto;
-      object-fit: cover;
+      height: 100%;
+      object-fit: cover; /* Фото заповнює рамку без спотворень і не виходить за межі */
+      display: block;
     }
 
     .info-box {
       flex-grow: 1;
+      background-color: #FFFBE6;
+      border: 2px solid #E0CE82;
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
     }
 
     .info-box h2 {
@@ -81,48 +100,64 @@
 
     .info-box p {
       margin: 0;
-      line-height: 1.5;
+      line-height: 1.6;
       font-size: 16px;
+      text-align: left;
     }
-    @media (max-width: 500px) {
+
+    /* Адаптація для телефонів */
+    @media (max-width: 550px) {
       .row {
         flex-direction: column;
         align-items: center;
+      }
+
+      .photo-box {
+        width: 220px;
+        height: 220px;
+      }
+
+      .info-box {
+        width: 100%;
+      }
+
+      .info-box h2 {
         text-align: center;
       }
     }
   </style>
 </head>
 <body>
-  
+
   <div class="container">
     <div class="header">Моя душа</div>
+
     <div class="row">
       <div class="photo-box">
-        <img src="0e6f2dca-6dfa-4129-a840-1026d9c9ff5b.jpeg" alt="фото 1">
+        <img src="0e6f2dca-6dfa-4129-a840-1026d9c9ff5b.jpeg" alt="Кулінарія">
       </div>
-      <div class="IMG_20260613_234758.jpg" alt="Фото 2">
-        <h2>1. Кулінарія </h2>
-        <p>Кулінарія — це моє творче захоплення. Я люблю готувати, особливо випічку та різноманітні десерти. Багато чого навчилася від бабусі, яка познайомила мене з кулінарією ще в дитинстві. Для мене приготування їжі — це можливість експериментувати, створювати щось власними руками та радувати близьких. </p>
+      <div class="info-box">
+        <h2>1. Кулінарія</h2>
+        <p>Кулінарія — це моє творче захоплення. Я люблю готувати, особливо випічку та різноманітні десерти. Багато чого навчилася від бабусі, яка познайомила мене з кулінарією ще в дитинстві. Для мене приготування їжі — це можливість експериментувати, створювати щось власними руками та радувати близьких.</p>
       </div>
     </div>
 
     <div class="row">
       <div class="photo-box">
-       <img src="IMG_20260613_234758.jpg">
+        <img src="IMG_20260613_234758.jpg" alt="Французька мова">
       </div>
       <div class="info-box">
         <h2>2. Французька</h2>
-        <p> Французька мова — одне з моїх особливих захоплень. Мені подобається її звучання, культура Франції та можливість спілкуватися з людьми з інших країн. Вивчення французької допомогло мені стати впевненішою, відкрити для себе нові можливості та ближче познайомитися з Францією. </p>
+        <p>Французька мова — одне з моїх особливих захоплень. Мені подобається її звучання, культура Франції та можливість спілкуватися з людьми з інших країн. Вивчення французької допомогло мені стати впевненішою, відкрити для себе нові можливості та ближче познайомитися з Францією.</p>
       </div>
     </div>
     <div class="row">
       <div class="photo-box">
-       <img src="photo1.jpg" alt="Моє фото 1">
+        <img src="photo1.jpg" alt="Фізика">
       </div>
       <div class="info-box">
         <h2>3. Фізика</h2>
-        <p>Мені цікава фізика, адже вона допомагає зрозуміти явища, які відбуваються навколо нас. Мені подобається дізнаватися, як працюють різні речі, досліджувати закони природи та знаходити пояснення незвичайним явищам. Особливо цікаво, коли теорію можна побачити на практиці. </p>
+        <p>Мені цікава фізика, адже вона допомагає зрозуміти явища, які відбуваються навколо нас. Мені подобається дізнаватися, як працюють різні речі, досліджувати закони природи та знаходити пояснення незвичайним явищам. Особливо цікаво, коли теорію можна побачити на практиці.</p>
       </div>
     </div>
   </div>
